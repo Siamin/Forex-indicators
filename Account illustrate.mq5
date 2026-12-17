@@ -72,6 +72,9 @@ void UpdateProfitPanel()
   {
    if(!Show_Profit_Panel) return;
 
+   //--- clear all panel objects first (prevents stale objects when toggles change)
+   ObjectsDeleteAll(0, "AMA_PANEL_");
+
    double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    string price_str = DoubleToString(bid, _Digits);
 
