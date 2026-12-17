@@ -21,6 +21,20 @@ input color    Color_Profit        = clrLime;
 input color    Color_Loss          = clrRed;
 input color    Color_Balance       = clrLime;
 
+//--- display toggles
+input group "--- display toggles ---"
+input bool     Show_Today          = true;
+input bool     Show_Last_Day       = true;
+input bool     Show_Week           = true;
+input bool     Show_Last_Week      = true;
+input bool     Show_Month          = true;
+input bool     Show_Last_Month     = true;
+input bool     Show_Commission_Swap = true;
+input bool     Show_Total          = true;
+input bool     Show_Balance        = true;
+input bool     Show_Floating       = true;
+input bool     Show_Price          = true;
+
 //+------------------------------------------------------------------+
 int OnInit()
   {
@@ -126,32 +140,85 @@ void UpdateProfitPanel()
    double floating = AccountInfoDouble(ACCOUNT_EQUITY) - AccountInfoDouble(ACCOUNT_BALANCE);
    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
 
-   string p_price     = price_str;
-   string acc_balance = StringFormat("BALANCE: %s%.2f", (balance >= 0 ? "$" : "-$"), MathAbs(balance));
-   string p_total     = StringFormat("TOTAL: %s%.2f", (total_profit >= 0 ? "$" : "-$"), MathAbs(total_profit));
-   string p_today     = StringFormat("TODAY: %s%.2f", (today_profit >= 0 ? "$" : "-$"), MathAbs(today_profit));
-   string p_lday      = StringFormat("LAST DAY: %s%.2f", (last_day_profit >= 0 ? "$" : "-$"), MathAbs(last_day_profit));
-   string p_week      = StringFormat("WEEK: %s%.2f", (this_week_profit >= 0 ? "$" : "-$"), MathAbs(this_week_profit));
-   string p_lweek     = StringFormat("LAST WEEK: %s%.2f", (last_week_profit >= 0 ? "$" : "-$"), MathAbs(last_week_profit));
-   string p_month     = StringFormat("MONTH: %s%.2f", (month_profit >= 0 ? "$" : "-$"), MathAbs(month_profit));
-   string p_lmonth    = StringFormat("LAST MONTH: %s%.2f", (last_month_profit >= 0 ? "$" : "-$"), MathAbs(last_month_profit));
-   string p_float     = StringFormat("FLOATING: %s%.2f", (floating >= 0 ? "$" : "-$"), MathAbs(floating));
-   string commission_swap_str = StringFormat("COMM & SWAP: %s%.2f", (commission_swap >= 0 ? "$" : "-$"), MathAbs(commission_swap));
-
    int y_base = Panel_Bottom_Margin;
    int line_h = Panel_Font_Size + 25;
+   int row = 0;
 
-   DrawPanelText("AMA_PANEL_FLOAT",  p_float,            (floating >= 0 ? Color_Profit : Color_Loss),          Panel_Font_Size,     y_base + line_h*1);
-   DrawPanelText("AMA_PANEL_TODAY",  p_today,            (today_profit >= 0 ? Color_Profit : Color_Loss),      Panel_Font_Size,     y_base + line_h*2);
-   DrawPanelText("AMA_PANEL_LDAY",   p_lday,             (last_day_profit >= 0 ? Color_Profit : Color_Loss),   Panel_Font_Size,     y_base + line_h*3);
-   DrawPanelText("AMA_PANEL_WEEK",   p_week,             (this_week_profit >= 0 ? Color_Profit : Color_Loss),  Panel_Font_Size,     y_base + line_h*4);
-   DrawPanelText("AMA_PANEL_LWEEK",  p_lweek,            (last_week_profit >= 0 ? Color_Profit : Color_Loss),  Panel_Font_Size,     y_base + line_h*5);
-   DrawPanelText("AMA_PANEL_MONTH",  p_month,            (month_profit >= 0 ? Color_Profit : Color_Loss),      Panel_Font_Size,     y_base + line_h*6);
-   DrawPanelText("AMA_PANEL_LMONTH", p_lmonth,           (last_month_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size,     y_base + line_h*7);
-   DrawPanelText("AMA_PANEL_SWAP",   commission_swap_str,(commission_swap <= 0 ? Color_Profit : Color_Loss),   Panel_Font_Size + 1, y_base + line_h*8);
-   DrawPanelText("AMA_PANEL_TOTAL",  p_total,            (total_profit >= 0 ? Color_Profit : Color_Loss),      Panel_Font_Size + 1, y_base + line_h*9);
-   DrawPanelText("AMA_PANEL_BALANCE",acc_balance,        (balance >= 0 ? Color_Balance : Color_Loss),          Panel_Font_Size + 1, y_base + line_h*10);
-   DrawPanelText("AMA_PANEL_PRICE",  p_price,            Color_Price,                                          Panel_Font_Size + 1, y_base + line_h*11 + 6);
+   if(Show_Floating)
+     {
+      string p_float = StringFormat("FLOATING: %s%.2f", (floating >= 0 ? "$" : "-$"), MathAbs(floating));
+      row++;
+      DrawPanelText("AMA_PANEL_FLOAT", p_float, (floating >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Today)
+     {
+      string p_today = StringFormat("TODAY: %s%.2f", (today_profit >= 0 ? "$" : "-$"), MathAbs(today_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_TODAY", p_today, (today_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Last_Day)
+     {
+      string p_lday = StringFormat("LAST DAY: %s%.2f", (last_day_profit >= 0 ? "$" : "-$"), MathAbs(last_day_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_LDAY", p_lday, (last_day_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Week)
+     {
+      string p_week = StringFormat("WEEK: %s%.2f", (this_week_profit >= 0 ? "$" : "-$"), MathAbs(this_week_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_WEEK", p_week, (this_week_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Last_Week)
+     {
+      string p_lweek = StringFormat("LAST WEEK: %s%.2f", (last_week_profit >= 0 ? "$" : "-$"), MathAbs(last_week_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_LWEEK", p_lweek, (last_week_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Month)
+     {
+      string p_month = StringFormat("MONTH: %s%.2f", (month_profit >= 0 ? "$" : "-$"), MathAbs(month_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_MONTH", p_month, (month_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Last_Month)
+     {
+      string p_lmonth = StringFormat("LAST MONTH: %s%.2f", (last_month_profit >= 0 ? "$" : "-$"), MathAbs(last_month_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_LMONTH", p_lmonth, (last_month_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size, y_base + line_h*row);
+     }
+
+   if(Show_Commission_Swap)
+     {
+      string commission_swap_str = StringFormat("COMM & SWAP: %s%.2f", (commission_swap >= 0 ? "$" : "-$"), MathAbs(commission_swap));
+      row++;
+      DrawPanelText("AMA_PANEL_SWAP", commission_swap_str, (commission_swap <= 0 ? Color_Profit : Color_Loss), Panel_Font_Size + 1, y_base + line_h*row);
+     }
+
+   if(Show_Total)
+     {
+      string p_total = StringFormat("TOTAL: %s%.2f", (total_profit >= 0 ? "$" : "-$"), MathAbs(total_profit));
+      row++;
+      DrawPanelText("AMA_PANEL_TOTAL", p_total, (total_profit >= 0 ? Color_Profit : Color_Loss), Panel_Font_Size + 1, y_base + line_h*row);
+     }
+
+   if(Show_Balance)
+     {
+      string acc_balance = StringFormat("BALANCE: %s%.2f", (balance >= 0 ? "$" : "-$"), MathAbs(balance));
+      row++;
+      DrawPanelText("AMA_PANEL_BALANCE", acc_balance, (balance >= 0 ? Color_Balance : Color_Loss), Panel_Font_Size + 1, y_base + line_h*row);
+     }
+
+   if(Show_Price)
+     {
+      row++;
+      DrawPanelText("AMA_PANEL_PRICE", price_str, Color_Price, Panel_Font_Size + 1, y_base + line_h*row + 6);
+     }
   }
 
 //+------------------------------------------------------------------+
